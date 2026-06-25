@@ -1,0 +1,19 @@
+flowchart TD
+
+subgraph AttendanceModule[Attendance Module]
+    AC[Attendance Controller]
+    AS[Attendance Service]
+    VE[Validation Engine]
+    AR[Attendance Repository]
+    CE[Check-in Processor]
+end
+
+DB[(PostgreSQL Attendance Schema)]
+CACHE[(Redis)]
+
+AC --> AS
+AS --> VE
+AS --> CE
+CE --> AR
+AR --> DB
+AS --> CACHE

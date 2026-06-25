@@ -1,0 +1,83 @@
+📘 API SPECIFICATION (TABLE FORMAT)
+Human Resource Management System (HRM)
+1. AUTHENTICATION MODULE
+Endpoint	Method	Description	Request	Response	Role
+/auth/login	POST	Системд нэвтрэх	email, password	JWT token	Public
+/auth/refresh	POST	Token шинэчлэх	refreshToken	new JWT	Authenticated
+/auth/logout	POST	Системээс гарах	-	success	Authenticated
+2. EMPLOYEE MODULE
+Endpoint	Method	Description	Request	Response	Role
+/employees	POST	Ажилтан үүсгэх	firstName, lastName, departmentId, positionId	employee object	HR/Admin
+/employees	GET	Ажилтны жагсаалт	page, limit, filters	employee list	HR/Manager
+/employees/{id}	GET	Нэг ажилтан авах	id	employee detail	HR/Manager/Own
+/employees/{id}	PATCH	Ажилтан шинэчлэх	update fields	updated employee	HR/Admin
+/employees/{id}	DELETE	Ажилтан устгах	id	success	Admin
+3. RECRUITMENT MODULE
+Endpoint	Method	Description	Request	Response	Role
+/recruitment/job-openings	POST	Ажлын байр үүсгэх	title, departmentId, count	job object	HR
+/recruitment/job-openings	GET	Ажлын байр жагсаалт	filters	list	HR/Manager
+/recruitment/applications	POST	Өргөдөл илгээх	candidate info	application	Public
+/recruitment/applications	GET	Өргөдөл харах	filters	list	HR
+/recruitment/interviews/{id}	PATCH	Ярилцлагын үнэлгээ	score, notes	updated	HR/Manager
+/recruitment/offers	POST	Ажилд авах санал	salary, candidateId	offer	HR
+4. ATTENDANCE MODULE
+Endpoint	Method	Description	Request	Response	Role
+/attendance/check-in	POST	Ирц бүртгэх (оролт)	employeeId	record	Employee/System
+/attendance/check-out	POST	Ирц бүртгэх (гаралт)	employeeId	record	Employee/System
+/attendance	GET	Ирцийн жагсаалт	employeeId, date range	list	HR/Manager
+/attendance/{id}	PATCH	Ирц засах	time adjustment	updated	HR
+5. LEAVE MODULE
+Endpoint	Method	Description	Request	Response	Role
+/leave/requests	POST	Чөлөө хүсэх	type, date range, reason	request	Employee
+/leave/requests	GET	Чөлөөний жагсаалт	filters	list	HR/Manager
+/leave/requests/{id}/approve	PATCH	Чөлөө батлах	approval status	updated	Manager/HR
+/leave/requests/{id}/reject	PATCH	Чөлөө татгалзах	reason	updated	Manager/HR
+6. PAYROLL MODULE
+Endpoint	Method	Description	Request	Response	Role
+/payroll/calculate	POST	Цалин бодох	period	payroll result	Finance
+/payroll/slips	GET	Цалингийн жагсаалт	filters	list	Finance/HR
+/payroll/slips/{id}	GET	Цалингийн дэлгэрэнгүй	id	slip detail	Employee/Finance
+/payroll/approve	POST	Цалин батлах	batchId	approved batch	Finance/Admin
+7. REPORTING MODULE
+Endpoint	Method	Description	Request	Response	Role
+/reports/hr	GET	HR тайлан	filters	report data	HR/Manager
+/reports/payroll	GET	Цалингийн тайлан	filters	report data	Finance
+/reports/attendance	GET	Ирцийн тайлан	filters	report data	HR
+/reports/export	GET	Export (Excel/PDF)	format	file	HR/Finance
+8. WORKFLOW MODULE
+Endpoint	Method	Description	Request	Response	Role
+/workflow/start	POST	Workflow эхлүүлэх	processType, payload	instance	System
+/workflow/transition	POST	State шилжүүлэх	instanceId, action	updated state	System/HR
+/workflow/{id}	GET	Workflow харах	id	workflow state	HR/Admin
+9. SECURITY & RBAC MODULE
+Endpoint	Method	Description	Request	Response	Role
+/roles	GET	Role жагсаалт	-	roles	Admin
+/permissions	GET	Permission жагсаалт	-	permissions	Admin
+/users/roles	POST	Role оноох	userId, roleId	success	Admin
+10. SYSTEM WIDE RULES
+🔐 Authentication
+JWT required for all endpoints (except login/register)
+🧭 Access Control
+RBAC + Scope-based access (SELF / DEPARTMENT / COMPANY / GLOBAL)
+🧾 Audit Policy
+Payroll, Employee, Leave → mandatory audit logging
+11. STANDARD RESPONSE FORMAT
+✅ Success Response
+Field	Type	Description
+status	string	success
+data	object	response data
+meta	object	timestamp, pagination
+❌ Error Response
+Field	Type	Description
+status	string	error
+message	string	error message
+code	string	error code
+🧠 Enterprise Summary
+
+Энэ table-based API specification нь:
+
+✔ ISO-style enterprise documentation format
+✔ Swagger/OpenAPI compatible structure
+✔ NestJS controller mapping хийхэд шууд ашиглагдана
+✔ RBAC + workflow + payroll + HR lifecycle бүрэн хамарсан
+✔ ERP-level governance-ready design

@@ -1,0 +1,41 @@
+flowchart LR
+
+%% ===== Recruitment =====
+A[JOB_CREATE<br/>Ажлын байр үүсгэх]
+B[APP_RECEIVE<br/>Өргөдөл хүлээн авах]
+C[SCREENING<br/>Шалгаруулалт]
+
+A --> B --> C
+
+C --> D{TEST_PASS<br/>Тест тэнцсэн үү?}
+D -- Үгүй --> X[REJECT<br/>Татгалзах]
+D -- Тийм --> E[INTERVIEW<br/>Ярилцлага]
+
+E --> F{INTERVIEW_PASS}
+F -- Үгүй --> X
+F -- Тийм --> G[OFFER<br/>Санал илгээх]
+
+G --> H{ACCEPT}
+H -- Үгүй --> X
+H -- Тийм --> I[HIRE<br/>Ажилд авах]
+
+%% ===== HR Core =====
+I --> J[EMP_CREATE<br/>Ажилтан үүсгэх]
+J --> K[EMP_ASSIGN<br/>Албан тушаал оноох]
+
+%% ===== Attendance =====
+K --> L[ATTENDANCE<br/>Ирц бүртгэл]
+L --> M[MONTHLY_SUM<br/>Сарын нэгтгэл]
+
+%% ===== Payroll =====
+M --> N[PAYROLL_CALC<br/>Цалин бодолт]
+N --> O[PAYMENT<br/>Цалин олголт]
+
+%% ===== Reporting =====
+O --> P[REPORTING<br/>Тайлан үүсгэх]
+
+%% ===== Audit =====
+A -.-> AUD[AUDIT_LOG]
+B -.-> AUD
+I -.-> AUD
+O -.-> AUD

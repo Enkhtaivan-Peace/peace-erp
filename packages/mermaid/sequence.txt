@@ -1,0 +1,36 @@
+sequenceDiagram
+
+actor HR as HR Officer
+participant UI as React UI
+participant API as NestJS API
+participant WF as Workflow Engine
+participant DB as PostgreSQL
+participant KAFKA as Kafka Event Bus
+
+HR->>UI: Job Opening үүсгэх
+UI->>API: POST /job-openings
+API->>DB: INSERT job_openings
+API->>KAFKA: publish hr.recruitment.created
+
+HR->>UI: Candidate бүртгэх
+UI->>API: POST /applications
+API->>DB: INSERT applications
+
+API->>WF: start workflow (recruitment)
+
+WF->>DB: update state = SCREENING
+
+HR->>API: PASS screening
+API->>WF: transition(SCREENING -> TEST)
+
+WF->>DB: update state
+
+HR->>API: Interview result
+API->>WF: transition(TEST -> INTERVIEW)
+
+WF->>DB: update state
+
+HR->>API: Offer accept
+API->>DB: create employee
+
+API->>KAFKA: hr.employee.created

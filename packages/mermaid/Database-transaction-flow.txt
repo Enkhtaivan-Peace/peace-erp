@@ -1,0 +1,32 @@
+4. Database Transaction Flow (Enterprise Level)
+🧠 UC-02: Hire Employee Transaction Flow
+🔥 Step-by-step DB flow
+1. BEGIN TRANSACTION
+1. Recruitment layer
+INSERT INTO recruitment.applications
+
+2. Workflow state update
+UPDATE workflow.instances
+SET current_state = 'HIRED'
+
+3. Employee creation
+INSERT INTO hr.employees
+
+4. Employment record
+INSERT INTO hr.employments
+
+5. Position assignment
+UPDATE org.positions
+
+6. Event publish (outbox pattern)
+INSERT INTO outbox_events
+(event_type, payload)
+COMMIT
+
+⚠️ Enterprise critical rule
+
+👉 All HR write operations MUST follow:
+
+✔ Outbox Pattern
+DB transaction дотор event хадгална
+Kafka async publish хийдэг

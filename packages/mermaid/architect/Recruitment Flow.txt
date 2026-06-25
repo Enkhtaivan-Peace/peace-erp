@@ -1,0 +1,16 @@
+sequenceDiagram
+
+actor CAND as Candidate
+participant API as NestJS API
+participant REC as Recruitment Service
+participant WF as Workflow Engine
+participant DB as PostgreSQL
+participant KAFKA as Kafka
+
+CAND->>API: Apply for job
+API->>REC: Create application
+REC->>DB: Save candidate + application
+REC->>WF: Start approval workflow
+WF->>DB: Store workflow state
+WF->>KAFKA: Publish CANDIDATE_APPLIED
+KAFKA-->>REC: Event consumed
