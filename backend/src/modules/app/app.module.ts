@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AuthModule } from '../auth/auth.module';
+import { IamModule } from '../iam/iam.module';
 
 @Module({
   imports: [
@@ -22,7 +22,7 @@ import { AuthModule } from '../auth/auth.module';
         max: 20, // connection pool
       },
     }),
-    AuthModule,
+    IamModule,
   ],
   controllers: [AppController],
   providers: [AppService],
