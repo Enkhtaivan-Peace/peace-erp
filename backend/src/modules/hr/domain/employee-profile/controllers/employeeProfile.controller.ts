@@ -11,7 +11,7 @@ import { EmployeeService } from '../services/employee.service';
 import { EmployeeFilterDto } from '../dto/employee-filter.dto';
 
 @Controller('hr/employees')
-export class EmployeeController {
+export class EmployeeProfileController {
   constructor(private readonly service: EmployeeService) {}
   @Get()
   async findAll(@Query() filter: EmployeeFilterDto) {
