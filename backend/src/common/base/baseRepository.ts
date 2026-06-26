@@ -1,40 +1,35 @@
 import {
   Repository,
-  FindOptionsWhere,
   DeepPartial,
+  FindOptionsWhere,
   ObjectLiteral,
 } from 'typeorm';
 
-export class BaseRepository<T extends ObjectLiteral> extends Repository<T> {
-  async createEntity(data: DeepPartial<T>): Promise<T> {
-    const entity = this.create(data);
-    return this.save(entity);
+export class BaseRepository<T extends ObjectLiteral> {
+  constructor(protected readonly repo: Repository<T>) {}
+
+  async create(data: DeepPartial<T>): Promise<T> {
+    const entity = this.repo.create(data);
+    return this.repo.save(entity);
   }
 
-  async findActive(where: FindOptionsWhere<T>) {
-    return this.find({
-      where: {
-        ...where,
-        isActive: true as any,
-      },
+  async findAll(where?: FindOptionsWhere<T>) {
+    return this.repo.find({
+      where,
     });
   }
 
-  async softDeleteById(id: string) {
-    return this.update(
-      id as any,
-      {
-        isActive: false,
-      } as any,
-    );
+  async findOne(where: FindOptionsWhere<T>) {
+    return this.repo.findOne({
+      where,
+    });
   }
 
-  async restoreById(id: string) {
-    return this.update(
-      id as any,
-      {
-        isActive: true,
-      } as any,
-    );
+  async updateById(id: string, data: Partial<T>) {
+    return this.repo.update(id, data);
+  }
+
+  async deleteById(id: string) {
+    return this.repo.delete(id);
   }
 }
