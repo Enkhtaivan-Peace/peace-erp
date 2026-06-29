@@ -7,8 +7,8 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { DepartmentEntity } from '../../department/entities/department.entity';
-import { PositionEntity } from '../../position/entities/position.entity';
+import { OrgUnit } from '../../../../org/org-unit/org-unit.entity';
+import { Position } from '../../../../org/position/position.entity';
 
 @Entity('hr_employees')
 export class EmployeeEntity {
@@ -27,14 +27,14 @@ export class EmployeeEntity {
   @Column()
   lastName!: string;
 
-  // ORG STRUCTURE LINKS
+  // 🔥 ORG UNIT (NEW CORE LINK)
   @Column({ type: 'uuid' })
-  departmentId!: string;
+  orgUnitId!: string;
 
   @Column({ type: 'uuid' })
   positionId!: string;
 
-  // SELF REFERENCE (MANAGER HIERARCHY)
+  // SELF HIERARCHY (MANAGER)
   @Column({ type: 'uuid', nullable: true })
   managerId!: string;
 
@@ -64,13 +64,14 @@ export class EmployeeEntity {
   @UpdateDateColumn()
   updatedAt!: Date;
 
-  @ManyToOne(() => DepartmentEntity)
-  @JoinColumn({ name: 'departmentId' })
-  department?: DepartmentEntity;
+  // RELATIONS
+  @ManyToOne(() => OrgUnit)
+  @JoinColumn({ name: 'orgUnitId' })
+  orgUnit?: OrgUnit;
 
-  @ManyToOne(() => PositionEntity)
+  @ManyToOne(() => Position)
   @JoinColumn({ name: 'positionId' })
-  position?: PositionEntity;
+  position?: Position;
 
   @ManyToOne(() => EmployeeEntity, { nullable: true })
   @JoinColumn({ name: 'managerId' })

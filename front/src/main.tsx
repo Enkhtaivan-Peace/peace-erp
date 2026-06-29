@@ -3,7 +3,8 @@ import { BrowserRouter } from 'react-router-dom';
 import * as ReactDOM from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import App from './app/app';
-import './styles.css';
+import './styles/styles.css';
+import { Notifications } from '@mantine/notifications';
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,
 );
@@ -13,9 +14,16 @@ root.render(
     <BrowserRouter>
       <MantineProvider
         theme={{
+          primaryColor: 'blue',
+          fontFamily: 'Inter, sans-serif',
           defaultRadius: 'md',
+          headings: {
+            fontFamily: 'Inter, sans-serif',
+          },
         }}
+        withGlobalClasses
       >
+        <Notifications position="top-right" />
         <App />
       </MantineProvider>
     </BrowserRouter>

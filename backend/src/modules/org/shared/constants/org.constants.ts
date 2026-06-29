@@ -1,0 +1,12 @@
+export const ORG_UNIT_TYPES = {
+  COMPANY: 'COMPANY',
+  DIVISION: 'DIVISION',
+  DEPARTMENT: 'DEPARTMENT',
+  TEAM: 'TEAM',
+  SECTION: 'SECTION',
+};
+
+export const ORG_STATUS = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+};

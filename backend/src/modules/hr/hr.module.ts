@@ -1,10 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-
-import { Employee } from './entities/employee.entity';
-import { Employment } from './entities/employment.entity';
+import { EmployeeEntity } from './domain/employee/entities/employee.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Employee, Employment])],
+  imports: [TypeOrmModule.forFeature([EmployeeEntity])],
 })
 export class HrModule {}

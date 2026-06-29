@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PermissionService } from './permission.service';
+import { PermissionService } from '../services/permission.service';
 
 @Injectable()
 export class PermissionResolver {

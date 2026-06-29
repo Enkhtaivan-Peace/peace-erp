@@ -1,43 +1,31 @@
 import { Injectable } from '@nestjs/common';
+import { OrgUnitRepository } from '../../../../org/org-unit/org-unit.repository';
 import { EmployeeRepository } from '../repositories/employee.repository';
-import { EmployeeQueryRepository } from '../repositories/employee-query.repository';
-import { EmployeeFilterDto } from '../dto/employee-filter.dto';
 
 @Injectable()
 export class EmployeeService {
   constructor(
-    private readonly repo: EmployeeRepository,
-    private readonly queryRepo: EmployeeQueryRepository, // ✅ ADD THIS
+    private readonly employeeRepo: EmployeeRepository,
+    private readonly orgRepo: OrgUnitRepository,
   ) {}
 
-  async create(dto: any, iamUserId: string) {
-    const employee = await this.repo.create({
-      ...dto,
-      userId: iamUserId,
-      status: 'ACTIVE',
-    });
-
-    // future: emit event
-    // this.eventEmitter.emit(new EmployeeCreatedEvent(employee));
-
-    return employee;
+  async create(dto: any) {
+    return this.employeeRepo.create(dto);
   }
 
-  async findAll(filter: EmployeeFilterDto) {
-    return this.queryRepo.findAll(filter); // ✅ now valid
+  async getByOrgUnit(orgUnitId: string) {
+    return this.employeeRepo.findByOrgUnit(orgUnitId);
   }
 
-  async findById(id: string) {
-    return this.queryRepo.findById(id); // (best practice: read side)
+  async getByOrgSubtree(orgUnitId: string) {
+    const org = await this.orgRepo.findById(orgUnitId);
+
+    return this.employeeRepo.findByOrgSubtree(org!.path);
   }
 
-  async update(id: string, dto: any) {
-    return this.repo.update(id, dto);
-  }
-
-  async terminate(id: string) {
-    return this.repo.update(id, {
-      status: 'TERMINATED',
+  async moveEmployeeToOrg(employeeId: string, orgUnitId: string) {
+    return this.employeeRepo.updateById(employeeId, {
+      orgUnitId,
     });
   }
 }
