@@ -1,0 +1,277 @@
+Backend (NestJS/TypeScript) folder structure — chatGPT- ойлгомжтой тайлбар
+
+├─ backend/
+│  ├─ src/
+│  │  ├─ main.ts
+│  │  ├─ app bootstrap
+│  │  ├─ modules/
+│  │  │  ├─ app/
+│  │  │  │  ├─ app.module.ts
+│  │  │  │  ├─ app.controller.ts
+│  │  │  │  └─ app.service.ts
+│  │  │  ├─ iam/ (Identity & Access Management)
+│  │  │  │  ├─ iam.module.ts
+│  │  │  │  ├─ controllers/
+│  │  │  │  │  ├─ auth.controller.ts
+│  │  │  │  │  ├─ user.controller.ts
+│  │  │  │  │  ├─ role.controller.ts
+│  │  │  │  │  ├─ permission.controller.ts
+│  │  │  │  │  └─ apiKey.controller.ts
+│  │  │  │  ├─ decorators/
+│  │  │  │  │  ├─ current-user.decorator.ts
+│  │  │  │  │  ├─ roles.decorator.ts
+│  │  │  │  │  └─ permissions.decorator.ts
+│  │  │  │  ├─ guards/
+│  │  │  │  │  ├─ jwt-auth.guard.ts
+│  │  │  │  │  ├─ roles.guard.ts
+│  │  │  │  │  └─ permissions.guard.ts
+│  │  │  │  ├─ resolvers/ (GraphQL/Resolver маягийн тусдаа layer байж болно)
+│  │  │  │  │  └─ permission.resolver.ts
+│  │  │  │  ├─ strategies/
+│  │  │  │  │  └─ jwt.strategy.ts
+│  │  │  │  ├─ services/
+│  │  │  │  │  ├─ auth.service.ts
+│  │  │  │  │  ├─ user.service.ts
+│  │  │  │  │  ├─ role.service.ts
+│  │  │  │  │  ├─ token.service.ts
+│  │  │  │  │  ├─ session.service.ts
+│  │  │  │  │  ├─ refreshToken.service.ts
+│  │  │  │  │  ├─ mfa.service.ts
+│  │  │  │  │  ├─ permission.service.ts
+│  │  │  │  │  ├─ apiKey.service.ts
+│  │  │  │  │  ├─ policyEngine.service.ts
+│  │  │  │  │  ├─ iamAudit.service.ts
+│  │  │  │  │  └─ iamEvent.service.ts
+│  │  │  │  └─ entities/
+│  │  │  │     ├─ user.entity.ts
+│  │  │  │     ├─ role.entity.ts
+│  │  │  │     ├─ permission.entity.ts
+│  │  │  │     ├─ session.entity.ts
+│  │  │  │     ├─ refresh-token.entity.ts
+│  │  │  │     ├─ api-key.entity.ts
+│  │  │  │     ├─ mfa-device.entity.ts
+│  │  │  │     ├─ password-reset-token.entity.ts
+│  │  │  │     ├─ password-history.entity.ts
+│  │  │  │     ├─ user-role.entity.ts
+│  │  │  │     ├─ user-permission.entity.ts
+│  │  │  │     └─ role-permission.entity.ts
+│  │  │  ├─ hr/ (Human Resources)
+│  │  │  │  ├─ hr.module.ts
+│  │  │  │  ├─ hr.config.ts
+│  │  │  │  ├─ hr.constants.ts
+│  │  │  │  │  ├─ hr.types.ts
+│  │  │  │  ├─ application/
+│  │  │  │  │  ├─ facades/
+│  │  │  │  │  │  └─ hr.facade.ts (эндээс олон use-case/service-г зохицуулах facade)
+│  │  │  │  │  ├─ services/
+│  │  │  │  │  │  └─ hr-orchestration.service.ts (оркестраци)
+│  │  │  │  │  └─ use-cases/
+│  │  │  │  │     ├─ hire-employee.usecase.ts
+│  │  │  │  │     ├─ terminate-employee.usecase.ts
+│  │  │  │  │     ├─ approve-leave.usecase.ts
+│  │  │  │  │     └─ run-payroll.usecase.ts
+│  │  │  │  └─ domain/ (business logic)
+│  │  │  │     ├─ employee/
+│  │  │  │     │  ├─ employee.module.ts
+│  │  │  │     │  ├─ controllers/
+│  │  │  │     │  │  └─ employee.controller.ts
+│  │  │  │     │  ├─ dto/
+│  │  │  │     │  │  ├─ create-employee.dto.ts
+│  │  │  │     │  │  ├─ update-employee.dto.ts
+│  │  │  │     │  │  └─ employee-filter.dto.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  └─ employee.entity.ts
+│  │  │  │     │  ├─ repositories/
+│  │  │  │     │  │  ├─ employee.repository.ts
+│  │  │  │     │  │  └─ employee-query.repository.ts
+│  │  │  │     │  ├─ events/
+│  │  │  │     │  │  ├─ employee-created.event.ts
+│  │  │  │     │  │  └─ employee-terminated.event.ts
+│  │  │  │     │  ├─ mappers/
+│  │  │  │     │  │  └─ employee.mapper.ts
+│  │  │  │     │  └─ services/
+│  │  │  │     │     ├─ employee.service.ts
+│  │  │  │     │     └─ employee-domain.service.ts
+│  │  │  │     ├─ employee-profile/
+│  │  │  │     │  ├─ employee-profile.module.ts
+│  │  │  │     │  ├─ controllers/
+│  │  │  │     │  │  └─ employeeProfile.controller.ts
+│  │  │  │     │  ├─ dto/
+│  │  │  │     │  │  ├─ create-employee.dto.ts
+│  │  │  │     │  │  ├─ update-employee.dto.ts
+│  │  │  │     │  │  └─ employee-filter.dto.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  └─ employee-profile.entity.ts
+│  │  │  │     │  ├─ repositories/
+│  │  │  │     │  │  ├─ employee.repository.ts (profile/employee мэдээлэлд хамаарах repository)
+│  │  │  │     │  │  └─ employee-query.repository.ts
+│  │  │  │     │  ├─ events/ (presence байж магад)
+│  │  │  │     │  ├─ mappers/
+│  │  │  │     │  └─ services/
+│  │  │  │     │     ├─ employee.service.ts
+│  │  │  │     │     └─ employee-domain.service.ts
+│  │  │  │     ├─ employee-contract/
+│  │  │  │     │  ├─ employee-profile.module.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  └─ employment-contract.entity.ts
+│  │  │  │     │  ├─ repository/
+│  │  │  │     │  │  └─ employment-contract.repository.ts
+│  │  │  │     │  └─ services/
+│  │  │  │     │     └─ employee-profile.service.ts
+│  │  │  │     ├─ department/
+│  │  │  │     │  ├─ department.module.ts
+│  │  │  │     │  ├─ controller/
+│  │  │  │     │  │  └─ department.controller.ts
+│  │  │  │     │  ├─ dto/
+│  │  │  │     │  │  ├─ create-department.dto.ts
+│  │  │  │     │  │  └─ update-department.dto.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  ├─ department.entity.ts
+│  │  │  │     │  │  └─ department-hierarchy.entity.ts (хэрэв байгаа бол)
+│  │  │  │     │  ├─ repositories/
+│  │  │  │     │  │  ├─ department.repository.ts
+│  │  │  │     │  │  └─ department-query.repository.ts
+│  │  │  │     │  ├─ mappers/
+│  │  │  │     │  │  └─ department.mapper.ts
+│  │  │  │     │  └─ services/
+│  │  │  │     │     ├─ department.service.ts
+│  │  │  │     │     └─ department-tree.service.ts
+│  │  │  │     ├─ position/
+│  │  │  │     │  ├─ position.module.ts
+│  │  │  │     │  ├─ controller/
+│  │  │  │     │  │  └─ position.controller.ts
+│  │  │  │     │  ├─ dto/
+│  │  │  │     │  │  ├─ create-position.dto.ts
+│  │  │  │     │  │  └─ update-position.dto.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  ├─ position.entity.ts
+│  │  │  │     │  │  └─ position-level.entity.ts
+│  │  │  │     │  ├─ repositories/
+│  │  │  │     │  │  ├─ position.repository.ts
+│  │  │  │     │  │  └─ position-query.repository.ts
+│  │  │  │  │     └─ services/
+│  │  │  │     │        └─ position.service.ts
+│  │  │  │     ├─ attendance/
+│  │  │  │     │  ├─ attendance.module.ts
+│  │  │  │     │  ├─ attendance-calendar/
+│  │  │  │     │  │  ├─ attendance-calendar.entity.ts
+│  │  │  │     │  │  └─ calendar.repository.ts
+│  │  │  │     │  ├─ schedule/
+│  │  │  │     │  │  ├─ attendance-schedule.module.ts
+│  │  │  │     │  │  ├─ schedule.controller.ts
+│  │  │  │     │  │  ├─ schedule.service.ts
+│  │  │  │     │  │  ├─ schedule.entity.ts
+│  │  │  │     │  │  ├─ schedule.repository.ts
+│  │  │  │     │  │  ├─ schedule-query.repository.ts
+│  │  │  │     │  │  ├─ schedule-resolver.service.ts
+│  │  │  │     │  │  ├─ schedule.mapper.ts
+│  │  │  │     │  │  ├─ dto/
+│  │  │  │     │  │  │  ├─ create-schedule.dto.ts
+│  │  │  │     │  │  │  ├─ update-schedule.dto.ts
+│  │  │  │     │  │  │  └─ schedule-query.dto.ts
+│  │  │  │     │  │  └─ schedule-status.enum.ts
+│  │  │  │     │  ├─ shift/
+│  │  │  │     │  │  ├─ shift.controller.ts
+│  │  │  │     │  │  ├─ shift.service.ts
+│  │  │  │     │  │  ├─ shift.entity.ts
+│  │  │  │     │  │  ├─ shift.repository.ts
+│  │  │  │     │  │  ├─ shift-query.repository.ts
+│  │  │  │     │  │  ├─ shift.mapper.ts
+│  │  │  │     │  │  ├─ dto/
+│  │  │  │     │  │  │  ├─ create-shift.dto.ts
+│  │  │  │     │  │  │  ├─ update-shift.dto.ts
+│  │  │  │     │  │  │  ├─ shift-query.dto.ts
+│  │  │  │     │  │  │  └─ shift-response.dto.ts
+│  │  │  │     │  │  └─ shift-status.enum.ts
+│  │  │  │     │  ├─ attendance-record/
+│  │  │  │     │  │  ├─ attendance.controller.ts
+│  │  │  │     │  │  ├─ attendance-engine.service.ts (логик engine)
+│  │  │  │     │  │  ├─ attendance-processor.service.ts (processor)
+│  │  │  │     │  │  ├─ attendance-record.entity.ts
+│  │  │  │     │  │  ├─ attendance-record.repository.ts
+│  │  │  │     │  │  ├─ dto/
+│  │  │  │     │  │  │  └─ process-attendance.dto.ts
+│  │  │  │     │  │  ├─ interfaces/
+│  │  │  │     │  │  │  └─ attendance-engine-input.interface.ts
+│  │  │  │     │  │  └─ utils/
+│  │  │  │     │  │     └─ time.utils.ts
+│  │  │  │     │  ├─ queue/
+│  │  │  │     │  │  ├─ attendance.queue.ts
+│  │  │  │     │  │  └─ attendance.processor.ts
+│  │  │  │     │  └─ integration/
+│  │  │  │     │     └─ device-log.adapter.ts (device log -> internal model)
+│  │  │  │     ├─ leave/
+│  │  │  │     │  ├─ leave.module.ts
+│  │  │  │     │  ├─ dto/
+│  │  │  │     │  │  ├─ create-leave.dto.ts
+│  │  │  │     │  │  └─ approve-leave.dto.ts
+│  │  │  │     │  ├─ entities/
+│  │  │  │     │  │  ├─ leave-balance.entity.ts
+│  │  │  │     │  │  ├─ leave-approval.entity.ts
+│  │  │  │     │  │  └─ leave-request.entity.ts (зарим төслүүдэд)
+│  │  │  │     │  ├─ events/
+│  │  │  │     │  │  ├─ leave-requested.event.ts
+│  │  │  │  │     │  │  └─ leave-approved.event.ts
+│  │  │  │     │  ├─ repositories/
+│  │  │  │     │  │  └─ leave.repository.ts
+│  │  │  │     │  └─ services/
+│  │  │  │     │     ├─ leave.service.ts
+│  │  │  │     │     └─ leave-approval.service.ts
+│  │  │  │     └─ payroll/
+│  │  │  │        ├─ payroll.module.ts
+│  │  │  │        ├─ dto/
+│  │  │  │        │  └─ run-payroll.dto.ts
+│  │  │  │        ├─ entities/
+│  │  │  │        │  ├─ payroll-item.entity.ts
+│  │  │  │        │  ├─ payroll-deduction.entity.ts
+│  │  │  │        │  ├─ payroll-run.entity.ts (зарим төслүүдэд)
+│  │  │  │        │  └─ salary-structure.entity.ts (зарим төслүүдэд)
+│  │  │  │        ├─ events/
+│  │  │  │        │  ├─ payroll-run-started.event.ts
+│  │  │  │        │  └─ payroll-run-completed.event.ts
+│  │  │  │        ├─ repositories/
+│  │  │  │        │  └─ payroll.repository.ts
+│  │  │  │        └─ services/
+│  │  │  │           ├─ payroll.service.ts
+│  │  │  │           └─ payroll-calculation.service.ts
+│  │  │  ├─ infrastructure/ (module түвшинд/дэмжих хэрэгжилтүүд байж болно)
+│  │  │  ├─ common/
+│  │  │  │  ├─ base/
+│  │  │  │  │  ├─ baseRepository.ts
+│  │  │  │  │  ├─ baseSoftRepository.ts
+│  │  │  │  │  └─ baseQuery.ts
+│  │  │  │  ├─ dto/
+│  │  │  │  │  └─ base-query.dto.ts
+│  │  │  │  ├─ filters/
+│  │  │  │  │  ├─ filter.builder.ts
+│  │  │  │  │  └─ filter.types.ts
+│  │  │  │  ├─ interceptors/
+│  │  │  │  │  └─ pagination.interceptor.ts
+│  │  │  │  └─ pipes/ (орчинд/usage)
+│  │  │  └─ assets/ (static)
+│  │  └─ config/
+│  │     ├─ app.config.ts
+│  │     └─ database.config.ts
+│  │
+│  ├─ database/ (TypeORM/DB migrations/seeds)
+│  │  ├─ data-source.ts
+│  │  ├─ migrations/
+│  │  └─ seeds/
+│  └─ (root)
+│     ├─ package.json, tsconfig, nx, etc.
+│
+└─ packages/ (repo-ийн доторх shared docs/diagrams)
+   └─ mermaid/
+      └─ backend-folder-architecture.txt (энэ txt нь ижил санааг илүү detail-тай байж болно)
+
+Товч тайлбар (ChatGPT-т ойлгомжтой):
+- modules/ дотор domain-driven бүтэц давамгай: 
+  - controllers: API entry points
+  - services: business logic орчим
+  - repositories: persistence / query logic
+  - entities: DB/domain model
+  - dto: request/query/response payload
+  - events: domain events
+  - queue/integration: async processing болон external systems adapter
+- hr/ нь application (use-case, orchestration, facade) + domain (бизнес блок) гэж хуваагдсан.
+
