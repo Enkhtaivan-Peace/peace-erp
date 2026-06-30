@@ -1,8 +1,8 @@
 import { Entity, Index, Column, ManyToOne } from 'typeorm';
-import { OrgUnit } from '../org-unit-type/org-unit-type.entity';
 import { AuditBaseEntity } from '../shared/base/audit.base.entity';
+import { OrgUnit } from '../org-unit/org-unit.entity';
 
-@Entity('org_positions')
+@Entity({ name: 'org_positions', schema: 'org' })
 @Index(['orgUnitId'])
 @Index(['code'], { unique: true })
 export class Position extends AuditBaseEntity {

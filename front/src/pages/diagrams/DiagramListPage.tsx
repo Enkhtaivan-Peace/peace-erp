@@ -59,16 +59,9 @@ export default function DiagramListPage() {
               <Group>
                 <Button
                   variant="light"
-                  onClick={() => navigate('/diagrams/system-architect')}
+                  onClick={() => navigate('/diagrams?page=system-architect')}
                 >
                   View
-                </Button>
-
-                <Button
-                  variant="default"
-                  onClick={() => navigate('/diagrams/system/edit')}
-                >
-                  Edit
                 </Button>
               </Group>
             </Group>

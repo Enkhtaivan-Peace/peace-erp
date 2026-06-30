@@ -9,7 +9,7 @@ import {
 import { UserRole } from './user-role.entity';
 import { Session } from './session.entity';
 
-@Entity('iam_users')
+@Entity({ name: 'iam_users', schema: 'iam' })
 export class User {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

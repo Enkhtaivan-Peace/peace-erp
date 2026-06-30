@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('iam_permissions')
+@Entity({ name: 'iam_permissions', schema: 'iam' })
 export class Permission {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

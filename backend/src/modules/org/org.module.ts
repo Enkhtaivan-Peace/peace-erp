@@ -24,12 +24,16 @@ import { OrgUnitRepository } from './org-unit/org-unit.repository';
 import { OrgUnitTypeRepository } from './org-unit-type/org-unit-type.repository';
 import { PositionRepository } from './position/position.repository';
 import { JobGradeRepository } from './job-grade/job-grade.repository';
+import { OrganizationTypeEntity } from './organization-type/organization-type.entity';
+import { OrganizationTypeController } from './organization-type/organization-type.controller';
+import { OrganizationTypeService } from './organization-type/organization-type.service';
+import { OrganizationTypeRepository } from './organization-type/organization-type.repository';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([
       Organization,
-      OrganizationType,
+      OrganizationTypeEntity,
       OrgUnit,
       OrgUnitType,
       Position,
@@ -38,6 +42,7 @@ import { JobGradeRepository } from './job-grade/job-grade.repository';
   ],
   controllers: [
     OrganizationController,
+    OrganizationTypeController,
     OrgUnitController,
     OrgUnitTypeController,
     PositionController,
@@ -45,12 +50,14 @@ import { JobGradeRepository } from './job-grade/job-grade.repository';
   ],
   providers: [
     OrganizationService,
+    OrganizationTypeService,
     OrgUnitService,
     OrgUnitTypeService,
     PositionService,
     JobGradeService,
 
     OrganizationRepository,
+    OrganizationTypeRepository,
     OrgUnitRepository,
     OrgUnitTypeRepository,
     PositionRepository,

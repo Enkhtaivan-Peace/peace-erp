@@ -1,8 +1,0 @@
-Business Requirement Document (BRD)
-Software Requirement Specification (SRS)
-Use Case Specification
-BPMN Process Diagram
-ERD (Database Model)
-Role & Permission Matrix
-API Specification (OpenAPI/Swagger)
-System Architecture Document (SAD)

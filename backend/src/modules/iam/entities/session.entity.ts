@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
 import { User } from './user.entity';
 
-@Entity('iam_sessions')
+@Entity({ name: 'iam_sessions', schema: 'iam' })
 export class Session {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

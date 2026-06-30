@@ -1,5 +1,11 @@
 {
   "compilerOptions": {
+     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@erp/contracts": ["packages/contracts/index.ts"],
+      "@erp/contracts/*": ["packages/contracts/src/*"]
+            },
     "composite": true,
     "declarationMap": true,
     "emitDeclarationOnly": true,

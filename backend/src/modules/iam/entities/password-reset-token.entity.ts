@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('iam_password_reset_tokens')
+@Entity({ name: 'iam_password_reset_tokens', schema: 'iam' })
 export class PasswordResetToken {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

@@ -14,6 +14,9 @@ export class OrgUnitRepository {
     return this.repo.save(data);
   }
 
+  // =========================
+  // FIND ALL (SAFE)
+  // =========================
   findAll() {
     return this.repo.find({
       where: { deletedAt: IsNull() },
@@ -28,6 +31,9 @@ export class OrgUnitRepository {
     });
   }
 
+  // =========================
+  // FIND BY ID (ORG SAFE)
+  // =========================
   findById(id: string) {
     return this.repo.findOne({
       where: { id, deletedAt: IsNull() },
@@ -39,6 +45,9 @@ export class OrgUnitRepository {
     });
   }
 
+  // =========================
+  // FIND BY ORG (SAFE + COMPLETE)
+  // =========================
   findByOrganization(organizationId: string) {
     return this.repo.find({
       where: {
@@ -55,12 +64,57 @@ export class OrgUnitRepository {
     });
   }
 
+  // =========================
+  // 🔥 NEW: SUBTREE QUERY (CRITICAL FOR ERP)
+  // =========================
+  findByPathPrefix(organizationId: string, path: string) {
+    return this.repo
+      .createQueryBuilder('org')
+      .where('org.organizationId = :orgId', {
+        orgId: organizationId,
+      })
+      .andWhere('org.path LIKE :path', {
+        path: `${path}%`,
+      })
+      .andWhere('org.deletedAt IS NULL')
+      .orderBy('org.path', 'ASC')
+      .getMany();
+  }
+
+  // =========================
+  // UPDATE
+  // =========================
   async update(id: string, data: Partial<OrgUnit>) {
-    await this.repo.update({ id }, data);
+    await this.repo.update({ id, deletedAt: IsNull() }, data);
     return this.findById(id);
   }
 
+  // =========================
+  // DELETE (SOFT SAFE)
+  // =========================
   async delete(id: string) {
     return this.repo.softDelete(id);
+  }
+
+  // =========================
+  // VALIDATION: DUPLICATE CODE
+  // =========================
+  async existsByCode(organizationId: string, code: string) {
+    const count = await this.repo.count({
+      where: {
+        organizationId,
+        code,
+        deletedAt: IsNull(),
+      },
+    });
+
+    return count > 0;
+  }
+
+  // =========================
+  // TREE SAFETY HELPER
+  // =========================
+  isDescendant(targetPath: string, sourcePath: string) {
+    return targetPath.startsWith(sourcePath);
   }
 }

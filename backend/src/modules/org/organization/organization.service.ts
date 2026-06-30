@@ -19,10 +19,10 @@ export class OrganizationService {
   }
 
   update(id: string, dto: any) {
-    return this.repo.update(id, dto);
+    return this.repo.updateById(id, dto);
   }
 
   remove(id: string) {
-    return this.repo.delete(id);
+    return this.repo.deleteById(id);
   }
 }

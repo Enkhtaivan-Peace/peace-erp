@@ -1,7 +1,7 @@
 import { Entity, Column, Index } from 'typeorm';
 import { AuditBaseEntity } from '../shared/base/audit.base.entity';
 
-@Entity('org_job_grades')
+@Entity({ name: 'org_job_grades', schema: 'org' })
 @Index(['code'], { unique: true })
 @Index(['level'])
 export class JobGrade extends AuditBaseEntity {

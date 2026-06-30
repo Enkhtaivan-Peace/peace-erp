@@ -1,0 +1,178 @@
+src/
+├─ app/                                  # App bootstrap layer (global shell)
+│  ├─ providers/
+│  ├─ router/
+│  ├─ layouts/
+│  ├─ store/
+│  └─ App.tsx
+│
+├─ shared/                               # Cross-module reusable layer
+│  ├─ ui/
+│  ├─ api/
+│  ├─ hooks/
+│  ├─ utils/
+│  ├─ constants/
+│  ├─ types/
+│  └─ config/
+│
+├─ modules/                              # 🚀 Backend mirror (CORE DDD mapping)
+│
+│  ├─ app/                               # Application bootstrap module
+│  │  ├─ ui/
+│  │  ├─ model/
+│  │  ├─ api/
+│  │  ├─ hooks/
+│  │  └─ index.ts
+│
+│  ├─ iam/                               # Identity & Access Management
+│  │  ├─ ui/
+│  │  │  ├─ pages/
+│  │  │  ├─ components/
+│  │  │  ├─ layouts/
+│  │  │  └─ widgets/
+│  │  │
+│  │  ├─ model/
+│  │  │  ├─ store/
+│  │  │  ├─ types/
+│  │  │  ├─ selectors/
+│  │  │  └─ mappers/
+│  │  │
+│  │  ├─ api/
+│  │  ├─ hooks/
+│  │  ├─ guards/                        # frontend route guards (RBAC)
+│  │  ├─ strategies/                   # auth strategies (JWT, session)
+│  │  ├─ decorators/                   # UI decorators (HOC-like wrappers)
+│  │  └─ index.ts
+│
+│  ├─ hr/                                # Human Resources (domain heavy)
+│  │  ├─ ui/
+│  │  │  ├─ employee/
+│  │  │  ├─ attendance/
+│  │  │  ├─ leave/
+│  │  │  ├─ payroll/
+│  │  │  └─ recruitment/
+│  │  │
+│  │  ├─ model/
+│  │  │  ├─ employee/
+│  │  │  ├─ attendance/
+│  │  │  ├─ leave/
+│  │  │  ├─ payroll/
+│  │  │  └─ recruitment/
+│  │  │
+│  │  ├─ api/
+│  │  ├─ hooks/
+│  │  ├─ config.ts
+│  │  ├─ constants.ts
+│  │  ├─ types.ts
+│  │  │
+│  │  ├─ application/                 # mirrors backend use-cases layer
+│  │  │  ├─ facades/
+│  │  │  ├─ services/
+│  │  │  └─ use-cases/
+│  │  │
+│  │  ├─ domain/                      # frontend domain rules (lightweight)
+│  │  │  ├─ employee/
+│  │  │  ├─ employee-contract/
+│  │  │  ├─ employee-profile/
+│  │  │  ├─ attendance/
+│  │  │  │  ├─ queue/
+│  │  │  │  ├─ integration/
+│  │  │  │  ├─ schedule/
+│  │  │  │  ├─ shift/
+│  │  │  │  ├─ calendar/
+│  │  │  │  └─ records/
+│  │  │  ├─ leave/
+│  │  │  ├─ payroll/
+│  │  │  └─ recruitment/
+│  │  │
+│  │  └─ index.ts
+│
+│  ├─ org/                               # Organization module (FIRST REAL UI target)
+│  │  ├─ ui/
+│  │  │  ├─ pages/
+│  │  │  │  ├─ organization-page.tsx
+│  │  │  │  ├─ org-unit-page.tsx
+│  │  │  │  ├─ position-page.tsx
+│  │  │  │  ├─ job-grade-page.tsx
+│  │  │  │  └─ org-tree-page.tsx
+│  │  │  │
+│  │  │  ├─ components/
+│  │  │  │  ├─ org-tree.tsx
+│  │  │  │  ├─ org-unit-form.tsx
+│  │  │  │  ├─ position-form.tsx
+│  │  │  │  └─ org-table.tsx
+│  │  │  │
+│  │  │  └─ widgets/
+│  │  │     ├─ org-summary-widget.tsx
+│  │  │     └─ org-hierarchy-widget.tsx
+│  │  │
+│  │  ├─ model/
+│  │  │  ├─ org-unit/
+│  │  │  ├─ position/
+│  │  │  ├─ org-type/
+│  │  │  ├─ job-grade/
+│  │  │  └─ selectors/
+│  │  │
+│  │  ├─ api/
+│  │  │  ├─ org.api.ts
+│  │  │  ├─ position.api.ts
+│  │  │  └─ org-unit.api.ts
+│  │  │
+│  │  ├─ hooks/
+│  │  ├─ shared/
+│  │  │  ├─ base/
+│  │  │  ├─ constants/
+│  │  │  ├─ exceptions/
+│  │  │  └─ utils/
+│  │  │
+│  │  └─ index.ts
+│
+│  ├─ integration/                     # external systems
+│  │  ├─ ui/
+│  │  ├─ api/
+│  │  ├─ consumers/
+│  │  ├─ producers/
+│  │  ├─ services/
+│  │  └─ model/
+│
+│  ├─ reporting/
+│  │  ├─ ui/
+│  │  ├─ api/
+│  │  ├─ queries/
+│  │  └─ model/
+│
+│  ├─ security/                        # frontend security layer (UI RBAC/ABAC)
+│  │  ├─ ui/
+│  │  ├─ model/
+│  │  ├─ rbac/
+│  │  ├─ abac/
+│  │  └─ hooks/
+│
+│  ├─ workflow/                        # business process orchestration UI
+│  │  ├─ ui/
+│  │  ├─ api/
+│  │  ├─ model/
+│  │  ├─ events/
+│  │  └─ services/
+│
+└─ pages/                              # route composition layer (thin layer only)
+   ├─ dashboard/
+   ├─ org/
+   ├─ hr/
+   ├─ iam/
+   └─ workflow/
+
+
+
+
+
+
+
+
+
+
+src/
+├─ domains/                                
+│  ├─ org/
+│  ├─ hr/
+│  ├─ iam/

@@ -1,7 +1,8 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { AuditBaseEntity } from '../shared/base/audit.base.entity';
+import { OrganizationTypeEntity } from '../organization-type/organization-type.entity';
 
-@Entity('org_organizations')
+@Entity({ name: 'org_organizations', schema: 'org' })
 @Index(['code'], { unique: true })
 export class Organization extends AuditBaseEntity {
   @Column()
@@ -18,6 +19,13 @@ export class Organization extends AuditBaseEntity {
 
   @Column({ nullable: true })
   taxNo!: string;
+
+  @Column({ type: 'uuid' })
+  organizationTypeId!: string;
+
+  @ManyToOne(() => OrganizationTypeEntity)
+  @JoinColumn({ name: 'organizationTypeId' })
+  organizationType!: OrganizationTypeEntity;
 
   @Column({ nullable: true })
   parentId?: string;

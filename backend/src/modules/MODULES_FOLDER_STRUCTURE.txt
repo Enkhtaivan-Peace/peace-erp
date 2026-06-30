@@ -1,0 +1,84 @@
+backend/src/modules — Folder Structure (module-level map)
+
+backend/src/modules/
+├─ app/
+│  ├─ app.module.ts
+│  ├─ app.controller.ts
+│  └─ app.service.ts
+│
+├─ iam/  (Identity & Access Management)
+│  ├─ iam.module.ts
+│  ├─ controllers/
+│  ├─ decorators/
+│  ├─ guards/
+│  ├─ resolvers/
+│  ├─ strategies/
+│  ├─ services/
+│  └─ entities/
+│
+├─ hr/  (Human Resources)
+│  ├─ hr.module.ts
+│  ├─ hr.config.ts
+│  ├─ hr.constants.ts
+│  ├─ hr.types.ts
+│  ├─ application/
+│  │  ├─ facades/
+│  │  ├─ services/
+│  │  └─ use-cases/
+│  └─ domain/
+│     ├─ employee/
+│     ├─ employee-contract/
+│     ├─ employee-profile/
+│     ├─ attendance/
+│     │  ├─ queue/
+│     │  ├─ integration/
+│     │  ├─ schedule/
+│     │  ├─ scheduleResolver/
+│     │  ├─ shift/
+│     │  ├─ attendance-calendar/
+│     │  └─ attendace-record/
+│     ├─ leave/
+│     ├─ payroll/
+│     └─ recruitment/
+│
+├─ org/  (Organization)
+│  ├─ org.module.ts
+│  ├─ organization/
+│  ├─ organization-type/
+│  ├─ org-unit/
+│  ├─ org-unit-type/
+│  ├─ position/
+│  ├─ job-grade/
+│  └─ shared/
+│     ├─ base/
+│     ├─ constants/
+│     ├─ exceptions/
+│     └─ utils/
+│
+├─ integration/
+│  ├─ integration.module.ts
+│  ├─ consumers/
+│  ├─ producers/
+│  ├─ services/
+│  └─ entities/
+│
+├─ reporting/
+│  ├─ reporting.module.ts
+│  ├─ controllers/
+│  ├─ queries/
+│  └─ services/
+│
+├─ security/
+│  ├─ security.module.ts
+│  ├─ rbac/
+│  ├─ abac/
+│  └─ services/
+│
+└─ workflow/
+   ├─ workflow.module.ts
+   ├─ controllers/
+   ├─ dto/
+   ├─ entities/
+   ├─ events/
+   └─ services/
+

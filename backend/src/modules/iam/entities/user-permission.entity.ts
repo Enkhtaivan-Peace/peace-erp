@@ -14,8 +14,7 @@ export enum PermissionEffect {
   ALLOW = 'ALLOW',
   DENY = 'DENY',
 }
-
-@Entity('iam_user_permissions')
+@Entity({ name: 'iam_user_permissions', schema: 'iam' })
 @Index(['user', 'permission'], { unique: true })
 export class UserPermission {
   @PrimaryGeneratedColumn('uuid')

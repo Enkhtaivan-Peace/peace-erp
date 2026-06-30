@@ -8,17 +8,21 @@ import { ShiftQueryRepository } from './shift/shift-query.repository';
 import { AttendanceRecordEntity } from './attendace-record/attendance-record.entity';
 import { AttendanceCalendarEntity } from './attendance-calendar/attendance-calendar.entity';
 import { EmployeeWorkProfileEntity } from './employee-profile/employee-work-profile.entity';
+import { ScheduleEntity } from './schedule/schedule.entity';
+import { AttendanceController } from './attendace-record/attendance.controller';
+import { ScheduleController } from './schedule/schedule.controller';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([
       ShiftEntity,
+      ScheduleEntity,
       AttendanceRecordEntity,
       AttendanceCalendarEntity,
       EmployeeWorkProfileEntity,
     ]),
   ],
-  controllers: [ShiftController],
+  controllers: [ShiftController, AttendanceController, ScheduleController],
   providers: [ShiftService, ShiftRepository, ShiftQueryRepository],
 })
 export class AttendanceModule {}

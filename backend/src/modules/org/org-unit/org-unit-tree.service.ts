@@ -1,34 +1,37 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { OrgUnitRepository } from './org-unit.repository';
 import { OrgUnit } from './org-unit.entity';
 
 @Injectable()
 export class OrgUnitTreeService {
-  constructor(
-    private readonly repo: OrgUnitRepository,
-    private readonly dataSource: DataSource,
-  ) {}
+  constructor(private readonly dataSource: DataSource) {}
 
   // =========================
-  // 1. CREATE NODE
+  // CREATE NODE
   // =========================
   async createNode(dto: any) {
-    const parent = dto.parentId ? await this.repo.findById(dto.parentId) : null;
+    return this.dataSource.transaction(async (manager) => {
+      const repo = manager.getRepository(OrgUnit);
 
-    const path = parent ? `${parent.path}.${dto.code}` : dto.code;
+      const parent = dto.parentId
+        ? await repo.findOne({
+            where: { id: dto.parentId },
+          })
+        : null;
 
-    const level = path.split('.').length - 1;
+      const path = parent ? `${parent.path}.${dto.code}` : dto.code;
+      const level = path.split('.').length - 1;
 
-    return this.repo.create({
-      ...dto,
-      path,
-      level,
+      return repo.save({
+        ...dto,
+        path,
+        level,
+      });
     });
   }
 
   // =========================
-  // 2. MOVE NODE (CORE ERP OPERATION)
+  // MOVE NODE (ERP SAFE VERSION)
   // =========================
   async moveNode(nodeId: string, newParentId: string | null) {
     return this.dataSource.transaction(async (manager) => {
@@ -41,29 +44,31 @@ export class OrgUnitTreeService {
         ? await repo.findOne({ where: { id: newParentId } })
         : null;
 
-      // ❗ Cycle protection
+      // =========================
+      // Cycle protection
+      // =========================
       if (newParent && newParent.path.startsWith(node.path)) {
         throw new Error('Invalid move: cycle detected');
       }
 
+      const oldPath = node.path;
       const newPath = newParent ? `${newParent.path}.${node.code}` : node.code;
 
-      const oldPath = node.path;
-
+      const oldLevel = node.level;
       const newLevel = newPath.split('.').length - 1;
-      const levelDiff = newLevel - node.level;
+      const levelDiff = newLevel - oldLevel;
 
       // =========================
-      // UPDATE CURRENT NODE
+      // UPDATE NODE
       // =========================
       await repo.update(nodeId, {
-        parentId: newParentId,
+        parentId: newParentId ?? undefined,
         path: newPath,
         level: newLevel,
       });
 
       // =========================
-      // UPDATE SUBTREE
+      // UPDATE SUBTREE (BULK - FIXED)
       // =========================
       const descendants = await repo
         .createQueryBuilder('org')
@@ -72,24 +77,32 @@ export class OrgUnitTreeService {
         })
         .getMany();
 
-      for (const child of descendants) {
-        const relativePath = child.path.substring(oldPath.length);
-        const updatedPath = newPath + relativePath;
+      if (descendants.length === 0) return true;
 
-        await repo.update(child.id, {
-          path: updatedPath,
+      const bulkUpdates = descendants.map((child) => {
+        const suffix = child.path.slice(oldPath.length);
+
+        return repo.update(child.id, {
+          path: `${newPath}${suffix}`,
           level: child.level + levelDiff,
         });
-      }
+      });
+
+      await Promise.all(bulkUpdates);
 
       return true;
     });
   }
 
   // =========================
-  // 3. GET TREE (BY ORG)
+  // GET TREE
   // =========================
-  async getTree(organizationId: string) {
-    return this.repo.findByOrganization(organizationId);
+  async getTree(organizationId: string, manager: any) {
+    const repo = manager.getRepository(OrgUnit);
+
+    return repo.find({
+      where: { organizationId },
+      order: { path: 'ASC' },
+    });
   }
 }

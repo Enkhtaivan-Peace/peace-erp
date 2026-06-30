@@ -3,7 +3,7 @@ import { Organization } from '../organization/organization.entity';
 import { AuditBaseEntity } from '../shared/base/audit.base.entity';
 import { OrgUnitType } from '../org-unit-type/org-unit-type.entity';
 
-@Entity('org_units')
+@Entity({name: 'org_units', schema: 'org'})
 @Index(['organizationId', 'code'], { unique: true })
 @Index(['path'])
 @Index(['parentId'])

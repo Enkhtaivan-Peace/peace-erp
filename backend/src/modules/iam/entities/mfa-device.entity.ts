@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('iam_mfa_devices')
+@Entity({ name: 'iam_mfa_devices', schema: 'iam' })
 export class MfaDevice {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

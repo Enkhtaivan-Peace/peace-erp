@@ -38,6 +38,7 @@ import { RoleController } from './controllers/role.controller';
 import { PermissionController } from './controllers/permission.controller';
 import { ApiKeyController } from './controllers/apiKey.controller';
 import { MfaController } from './controllers/mfa.controller';
+import { JwtModule } from '@nestjs/jwt';
 
 /* ================= MODULE ================= */
 
@@ -53,6 +54,10 @@ import { MfaController } from './controllers/mfa.controller';
       Session,
       ApiKey,
     ]),
+    JwtModule.register({
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: '1h' },
+    }),
   ],
 
   controllers: [

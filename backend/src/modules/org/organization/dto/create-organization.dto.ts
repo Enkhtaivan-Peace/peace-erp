@@ -5,4 +5,5 @@ export class CreateOrganizationDto {
   registrationNo?: string;
   taxNo?: string;
   parentId?: string;
+  organizationTypeId!: string;
 }

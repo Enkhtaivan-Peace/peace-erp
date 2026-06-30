@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('iam_api_keys')
+@Entity({ name: 'iam_api_keys', schema: 'iam' })
 export class ApiKey {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

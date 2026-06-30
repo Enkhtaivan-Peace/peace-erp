@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('iam_refresh_tokens')
+@Entity({ name: 'iam_refresh_tokens', schema: 'iam' })
 export class RefreshToken {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

@@ -1,6 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
-
-@Entity('iam_password_history')
+@Entity({ name: 'iam_password_history', schema: 'iam' })
 export class PasswordHistory {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
